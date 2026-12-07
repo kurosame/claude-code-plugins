@@ -43,7 +43,7 @@
         "url": "https://github.com/samber/cc-skills-golang.git",
         "path": "skills/golang-concurrency",
         "ref": "main",
-        "sha": "d68d80aec298e1b74b37c2a472c002b5217248b3"
+        "sha": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf"
       },
       "description": "Third-party skill."
     },
@@ -54,7 +54,7 @@
         "url": "https://github.com/samber/cc-skills-golang.git",
         "path": "skills/golang-context",
         "ref": "main",
-        "sha": "d68d80aec298e1b74b37c2a472c002b5217248b3"
+        "sha": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf"
       },
       "description": "Third-party skill."
     },
@@ -65,7 +65,7 @@
         "url": "https://github.com/samber/cc-skills-golang.git",
         "path": "skills/golang-error-handling",
         "ref": "main",
-        "sha": "d68d80aec298e1b74b37c2a472c002b5217248b3"
+        "sha": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf"
       },
       "description": "Third-party skill."
     },
@@ -76,7 +76,7 @@
         "url": "https://github.com/samber/cc-skills-golang.git",
         "path": "skills/golang-safety",
         "ref": "main",
-        "sha": "d68d80aec298e1b74b37c2a472c002b5217248b3"
+        "sha": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf"
       },
       "description": "Third-party skill."
     },
@@ -87,7 +87,7 @@
         "url": "https://github.com/samber/cc-skills-golang.git",
         "path": "skills/golang-security",
         "ref": "main",
-        "sha": "d68d80aec298e1b74b37c2a472c002b5217248b3"
+        "sha": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf"
       },
       "description": "Third-party skill."
     },
@@ -97,7 +97,7 @@
         "source": "url",
         "url": "https://github.com/GoogleChrome/modern-web-guidance.git",
         "ref": "main",
-        "sha": "2b4aa13a72dd47cd135b06ce5abfccd92e19b24f"
+        "sha": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6"
       },
       "description": "Third-party skill."
     },
