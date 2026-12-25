@@ -97,7 +97,7 @@
         "source": "url",
         "url": "https://github.com/GoogleChrome/modern-web-guidance.git",
         "ref": "main",
-        "sha": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6"
+        "sha": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0"
       },
       "description": "Third-party skill."
     },
@@ -107,7 +107,7 @@
         "source": "url",
         "url": "https://github.com/DietrichGebert/ponytail.git",
         "ref": "main",
-        "sha": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10"
+        "sha": "c01848810e995f356b91dfcf5d1d24fa8c5dda67"
       },
       "description": "Third-party skill."
     },
@@ -118,7 +118,7 @@
         "url": "https://github.com/vercel-labs/agent-skills.git",
         "path": "skills/react-best-practices",
         "ref": "main",
-        "sha": "5a37a6329fbad3666c3207392a6a7c0110e92efb"
+        "sha": "18e8440f8e9eebe072fe1617bf19af957e942a97"
       },
       "description": "Third-party skill."
     },
