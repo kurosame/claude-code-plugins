@@ -62,7 +62,7 @@ jobs:
     outputs:
       tasks: ${{ steps.pick.outputs.tasks }}
     steps:
-      # jactionlint ignore=unpinned-uses
+      # arbitre ignore=unpinned-uses
       - uses: kurosame/claude-code-plugins/.github/actions/notion-pick-task@main
         id: pick
         with:
