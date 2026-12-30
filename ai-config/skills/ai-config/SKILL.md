@@ -33,12 +33,10 @@ Out of scope (do NOT report on these in this command):
 
 When in-scope meta files are missing or being newly populated, the project should converge on this canonical layout:
 
-- **`AGENTS.md`** (project root, optionally nested for monorepo workspaces) — full inline content. The single source of truth for project facts. Consumed by Codex, Cursor, Cline, and any other agent that follows the agents.md spec. Target **≤200 lines** (see "Size guideline" below).
-- **`CLAUDE.md`** (project root) — primarily a one-line `@AGENTS.md` import. May optionally carry a small trailing section of Claude-Code-specific instructions below the import. The tail section MUST: (a) appear AFTER the `@AGENTS.md` line, (b) stay within ~20 lines, (c) contain only instructions that genuinely do not apply to other AI tools (e.g. plan-mode hints for a specific subdirectory, Claude Code skill or hook references). A tail section that meets these conditions is NOT Structural drift; anything beyond is.
+- **`AGENTS.md`** (project root, optionally nested for monorepo workspaces) — full inline content. The single source of truth for project facts. Consumed by Claude Code, Codex, Cursor, Cline, and any other agent that follows the agents.md spec. Target **≤200 lines** (see "Size guideline" below).
+- **`CLAUDE.md`** (project root) — optional; do NOT recommend creating it. Claude Code v2.1.277+ reads `AGENTS.md` directly when no `CLAUDE.md` exists, but once a `CLAUDE.md` exists it is read INSTEAD of `AGENTS.md`. So when present, it MUST start with a one-line `@AGENTS.md` import, optionally followed by a small trailing section of Claude-Code-specific instructions. The tail section MUST: (a) appear AFTER the `@AGENTS.md` line, (b) stay within ~20 lines, (c) contain only instructions that genuinely do not apply to other AI tools (e.g. plan-mode hints for a specific subdirectory, Claude Code skill or hook references). An import-only `CLAUDE.md`, or one whose tail meets these conditions, is NOT Structural drift; anything beyond is.
 
 - **Rulebook file** (`docs/ai-rules.md`) — non-negotiable rules for AI agents (conventions that must override model priors), imported from the root `AGENTS.md` with `Read and follow @docs/ai-rules.md before reviewing or editing code.` When created, it holds only a short preamble stating that its rules override generic best practices and model knowledge; never invent rules for it. A sanctioned exception to the "full inline content" rule: normative rules live in the rulebook, factual project description in `AGENTS.md`. It must NOT live under `.claude/` (protected directory — see "Why no `.claude/rules/`"). An import line in `CLAUDE.md` instead of `AGENTS.md` is Structural drift (recommend moving it into `AGENTS.md`); the `AGENTS.md` import line and the rulebook itself are NOT drift.
-
-This is the canonical structure — recommend it by default. The one-line `@AGENTS.md` pattern is the official Claude Code recommendation for AGENTS.md interop (`code.claude.com/docs/en/memory`, AGENTS.md section: "create a `CLAUDE.md` that imports it so both tools read the same instructions without duplicating them").
 
 ### Why no `.claude/rules/`
 
@@ -52,13 +50,13 @@ If/when Claude Code provides a CI override for the protected-dir check, this sec
 
 ### Size guideline
 
-Per Claude Code memory docs, CLAUDE.md adherence degrades above ~200 lines. Because `CLAUDE.md = @AGENTS.md` loads AGENTS.md transitively at session start, **AGENTS.md should target ≤200 lines** as well.
+Per Claude Code memory docs, CLAUDE.md adherence degrades above ~200 lines. Because Claude Code loads AGENTS.md in full at session start, **AGENTS.md should target ≤200 lines** as well.
 
 When AGENTS.md grows past that target, prune content that is **derivable from code** (exhaustive dependency version listings, full package script descriptions that mirror `package.json`, directory trees that mirror an obvious filesystem layout) before considering structural changes. Splitting content into `@`-imports does NOT reduce context — imported files load in full at launch (memory docs, "Import additional files").
 
 ### Monorepos / nested workspaces
 
-When the project has nested workspaces (pnpm workspace, Cargo workspace, Go modules in subdirectories) whose conventions differ meaningfully from the repo root, apply the Target structure independently per workspace root. Each workspace root may have its own `AGENTS.md` + `CLAUDE.md` (= `@AGENTS.md`) pair; the rulebook stays single, imported from the root `AGENTS.md` only. Do not hoist child-workspace facts into the repo-root files; the repo root only carries facts that apply to the whole repo. Flag a single-root meta config in a divergent monorepo as Structural drift.
+When the project has nested workspaces (pnpm workspace, Cargo workspace, Go modules in subdirectories) whose conventions differ meaningfully from the repo root, apply the Target structure independently per workspace root. Each workspace root may have its own `AGENTS.md`; the rulebook stays single, imported from the root `AGENTS.md` only. Do not hoist child-workspace facts into the repo-root files; the repo root only carries facts that apply to the whole repo. Flag a single-root meta config in a divergent monorepo as Structural drift.
 
 ## Workflow
 
@@ -70,10 +68,10 @@ When the project has nested workspaces (pnpm workspace, Cargo workspace, Go modu
    - **The in-scope meta files themselves** (and any leftover `.claude/rules/` directory — see Structural drift).
 2. Read each in-scope meta file that exists, fully. If `CLAUDE.md` contains `@AGENTS.md` (or any other `@<path>` import), follow the import and read the target so you have the complete picture.
 3. Compare the project reality against the meta files. Classify each piece of drift into exactly one of the categories below. Apply the categories in this **precedence order** so a single issue is not double-reported: `Missing file` → `Structural drift` → `Stale` → `Missing content`. Stop at the first category that fits.
-   - **Missing file**: NEITHER `CLAUDE.md` NOR `AGENTS.md` exists, AND the project warrants meta config (substantial conventions, non-trivial build/test setup). Recommend creating the **Target structure** in full: an inline `AGENTS.md`, an import-only `CLAUDE.md` (= `@AGENTS.md`), and the rulebook unless it already exists. If at least one of the two files exists, this category does not apply; use Structural drift instead.
+   - **Missing file**: NEITHER `CLAUDE.md` NOR `AGENTS.md` exists, AND the project warrants meta config (substantial conventions, non-trivial build/test setup). Recommend creating the **Target structure** in full: an inline `AGENTS.md` and the rulebook unless it already exists. If at least one of the two files exists, this category does not apply; use Structural drift instead.
    - **Structural drift**: at least one in-scope meta file exists but the project deviates from the **Target structure** at the file/surface level. Concretely:
      - `CLAUDE.md` carries inline rule content beyond `@AGENTS.md` (and the optional tail section per Target structure). Recommend moving the inline content into `AGENTS.md` and replacing `CLAUDE.md`'s body with `@AGENTS.md`. If `AGENTS.md` does not yet exist, this fix decomposes into two findings: a `create-new` for `AGENTS.md` (containing the extracted content) plus an `update-existing` for `CLAUDE.md` (replace body with `@AGENTS.md`).
-     - `AGENTS.md` exists with content but `CLAUDE.md` does not import it (CLAUDE.md is empty, missing, or carries unrelated content). Recommend replacing `CLAUDE.md` with `@AGENTS.md` (or creating `CLAUDE.md` with that single line if missing).
+     - `AGENTS.md` exists with content and `CLAUDE.md` exists but does not start with `@AGENTS.md` (empty, or carries unrelated content), so Claude Code never reads `AGENTS.md`. Recommend replacing `CLAUDE.md` with `@AGENTS.md`. A missing `CLAUDE.md` is NOT drift.
      - `docs/ai-rules.md` is missing, or the root `AGENTS.md` lacks the exact import line from Target structure. Report each as its own finding: `create-new` for the rulebook, `update-existing` for the import line (or include it in the `create-new` of `AGENTS.md`).
      - A `.claude/rules/` directory exists in the repo as a leftover from earlier attempts. Recommend consolidating its content into `AGENTS.md` and deleting the directory. (Note: the consolidation step is the only place this command considers `.claude/rules/` — once removed, it is out of scope per the Scope rules.)
      - The project is a monorepo with workspaces whose conventions diverge meaningfully from the repo root, but only a single root meta config exists. Recommend per-workspace splits (see Target structure → Monorepos).
